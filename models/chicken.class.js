@@ -1,8 +1,13 @@
-class Chicken extends MovableObject {
+import { MovableObject } from "./movable-object.class.js";
+import { ImageHub } from "../manager_classes/imageHub.js";
 
-    constructor(){
-    super().loadImage("img/3_enemies_chicken/chicken_normal/1_walk/1_w.png");
-    
-}
+export class Chicken extends MovableObject {
+    y= 370;
+    height = 70;
+    width = 70;
+    constructor() {
+            super().loadImage(ImageHub.ENEMIES_CHICKEN_NORMAL.walk[0]);
 
+              this.x = 200 + Math.random() * 500;
+    }
 }

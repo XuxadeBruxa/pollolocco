@@ -1,4 +1,4 @@
-class ImageHub {
+export class ImageHub {
   static CHARACTER = {
     idle: [
       "img/2_character_pepe/1_idle/idle/I-1.png",
@@ -136,7 +136,7 @@ class ImageHub {
     ],
   };
 
-  static BACKGROUND_LAYERS_CLOUDS = {
+  static BACKGROUND_LAYERS = {
     first_layer: [
       "img/5_background/layers/1_first_layer/1.png",
       "img/5_background/layers/1_first_layer/2.png",
