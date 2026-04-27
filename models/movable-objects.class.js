@@ -1,16 +1,34 @@
+import { IntervalHub } from "../manager_classes/intervalHub.js";
+
 export class MovableObject {
-    x = 120;
-    y = 280;
-    img;
-    height = 150;
-    width = 100;
+  x = 120;
+  y = 280;
+  img;
+  height = 150;
+  width = 100;
+  currentImage = 0;
+  imageCache = {};
+  speed = 0.15;
+  otherDirection = false;
 
-    loadImage(path) {
-        this.img = new Image();
-        this.img.src = path;
-    }
+  loadImage(path) {
+    this.img = new Image();
+    this.img.src = path;
+  }
 
-    moveRight() {}
+  loadImages(arr) {
+    arr.forEach((path) => {
+      let img = new Image();
+      img.src = path;
+      this.imageCache[path] = img;
+    });
+  }
 
-    moveLeft() {}
+  moveRight() {}
+
+  moveLeft() {
+    IntervalHub.startInterval(() => {
+      this.x -= 0.15;
+    }, 1000 / 60);
+  }
 }

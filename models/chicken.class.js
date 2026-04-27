@@ -1,13 +1,36 @@
 import { MovableObject } from "./movable-object.class.js";
 import { ImageHub } from "../manager_classes/imageHub.js";
+import { IntervalHub } from "../manager_classes/intervalHub.js";
 
 export class Chicken extends MovableObject {
-    y= 370;
-    height = 70;
-    width = 70;
-    constructor() {
-            super().loadImage(ImageHub.ENEMIES_CHICKEN_NORMAL.walk[0]);
+  y = 370;
+  height = 70;
+  width = 70;
 
-              this.x = 200 + Math.random() * 500;
-    }
+  constructor() {
+    super();
+    this.loadImage(ImageHub.ENEMIES_CHICKEN_NORMAL.walk[0]);
+    this.loadImages(ImageHub.ENEMIES_CHICKEN_NORMAL.walk);
+
+    this.x = 200 + Math.random() * 500;
+
+    this.speed = 0.15 + Math.random() * 0.5;
+    this.animate();
+  }
+
+  animate() {
+    IntervalHub.startInterval(() => {
+      this.moveLeft();
+    }, 1000 / 60);
+
+    IntervalHub.startInterval(() => {
+      let i = this.currentImage % ImageHub.ENEMIES_CHICKEN_NORMAL.walk.length;
+      this.img = this.imageCache[ImageHub.ENEMIES_CHICKEN_NORMAL.walk[i]];
+      this.currentImage++;
+    }, 7800 / 60);
+  }
+
+  moveLeft() {
+    this.x -= this.speed;
+  }
 }

@@ -1,16 +1,57 @@
 import { MovableObject } from "./movable-object.class.js";
 import { ImageHub } from "../manager_classes/imageHub.js";
+import { IntervalHub } from "../manager_classes/intervalHub.js";
 
 export class Character extends MovableObject {
-    height = 280;
-    y = 155;
-    constructor() {
-        super().loadImage(
-            ImageHub.CHARACTER.idle[0],
-        );
+  height = 280;
+  y = 155;
+  world;
+  speed = 10;
+
+  constructor() {
+    super();
+    this.loadImage(ImageHub.CHARACTER.idle[0]);
+
+    this.loadImage(ImageHub.CHARACTER.idle);
+    this.loadImages(ImageHub.CHARACTER.long_idle);
+        this.loadImages(ImageHub.CHARACTER.walk);
+        this.loadImages(ImageHub.CHARACTER.jump);
+        this.loadImages(ImageHub.CHARACTER.hurt);
+        this.loadImages(ImageHub.CHARACTER.dead);
+
+    this.animate();
+  }
+
+  animate() {
+    IntervalHub.startInterval(() => {
+      this.characterAnimation(ImageHub.CHARACTER.idle);
+    }, 7800 / 60);
+
+    IntervalHub.startInterval(() => {
+            if(this.world.keyboard.RIGHT){
+                this.x += this.speed;
+this.otherDirection = false;
+
+                this.characterAnimation(ImageHub.CHARACTER.walk);
+            }
+            else if(this.world.keyboard.LEFT){
+                this.x -= this.speed;
+                this.otherDirection = true;
+                this.characterAnimation(ImageHub.CHARACTER.walk);
+            }
+            else if(this.world.keyboard.UP){
+                this.characterAnimation(ImageHub.CHARACTER.jump);
+            }
+
+            this.world.camera_x = -this.x;
+        }, 2000 / 60);
     }
 
-    jump(){
+    characterAnimation(images){
+        let i = this.currentImage % images.length;
+            this.img = this.imageCache[images[i]];
+            this.currentImage++;
+  }
 
-    }
+  jump() {}
 }

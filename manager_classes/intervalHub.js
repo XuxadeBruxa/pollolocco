@@ -9,8 +9,4 @@ export class IntervalHub {
     IntervalHub.allIntervals.forEach(clearInterval);
     IntervalHub.allIntervals = [];
   }
-
-  constructor() {
-    IntervalHub.allIntervals(this.startCounter, 1000);
-  }
 }
