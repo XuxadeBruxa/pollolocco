@@ -1,2 +1,16 @@
-class IntervalHub { static allIntervals = [];static startInterval(func, timer){    const newInterval = setInterval(func, timer);    IntervalHub.allIntervals.push(newInterval);};static stopAllIntervals(){    IntervalHub.allIntervals.forEach(clearInterval);    IntervalHub.allIntervals = [];    }constructor(){        IntervalHub.allIntervals(this.startCounter, 1000);    }}
-Collapse file‎style.css‎Copy file name to clipboard+9Lines changed: 9 additions & 0 deletionsOriginal file line numberDiff line numberDiff line change@@ -0,0 +1,9 @@body{    display: flex;    flex-direction: column;    align-items: center;}canvas{    background: black;}
+class IntervalHub {
+  static allIntervals = [];
+
+  static startInterval(func, timer) {
+    const newInterval = setInterval(func, timer);
+    IntervalHub.allIntervals.push(newInterval);
+  }
+  static stopAllIntervals() {
+    IntervalHub.allIntervals.forEach(clearInterval);
+    IntervalHub.allIntervals = [];
+  }
+
+  constructor() {
+    IntervalHub.allIntervals(this.startCounter, 1000);
+  }
+}

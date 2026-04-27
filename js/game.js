@@ -1,11 +1,13 @@
+import { World } from "../models/world.class.js";
+
 let canvas;
-let ctx;
-let character = new Image();
 
+let world;
 function init() {
-    canvas = document.getElementById("canvas");
-    ctx = canvas.getContext("2d");
+  canvas = document.getElementById("canvas");
+  world = new World(canvas);
 
-
-    ctx.drawImage(ImageHub.CHARACTER.pepe, 20, 20, 50.150)
+  console.log("My Caracter is", world.character);
 }
+
+window.init = init;
