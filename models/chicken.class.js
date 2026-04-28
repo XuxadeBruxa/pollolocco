@@ -7,6 +7,8 @@ export class Chicken extends MovableObject {
   height = 70;
   width = 70;
 
+  hasFrame = true;
+
   constructor() {
     super();
     this.loadImage(ImageHub.ENEMIES_CHICKEN_NORMAL.walk[0]);
@@ -18,6 +20,7 @@ export class Chicken extends MovableObject {
     this.animate();
   }
 
+  //#region chicken animation
   animate() {
     IntervalHub.startInterval(() => {
       this.moveLeft();
@@ -34,3 +37,4 @@ export class Chicken extends MovableObject {
     this.x -= this.speed;
   }
 }
+//#endregion chicken animation

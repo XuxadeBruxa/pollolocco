@@ -8,50 +8,85 @@ export class Character extends MovableObject {
   world;
   speed = 10;
 
+  hasFrame = true;
+
+  deathAnimationStarted = false;
+
   constructor() {
     super();
     this.loadImage(ImageHub.CHARACTER.idle[0]);
 
     this.loadImage(ImageHub.CHARACTER.idle);
     this.loadImages(ImageHub.CHARACTER.long_idle);
-        this.loadImages(ImageHub.CHARACTER.walk);
-        this.loadImages(ImageHub.CHARACTER.jump);
-        this.loadImages(ImageHub.CHARACTER.hurt);
-        this.loadImages(ImageHub.CHARACTER.dead);
+    this.loadImages(ImageHub.CHARACTER.walk);
+    this.loadImages(ImageHub.CHARACTER.jump);
+    this.loadImages(ImageHub.CHARACTER.hurt);
+    this.loadImages(ImageHub.CHARACTER.dead);
+    this.applyGravity();
 
     this.animate();
   }
 
+  //#region character animation
   animate() {
     IntervalHub.startInterval(() => {
       this.characterAnimation(ImageHub.CHARACTER.idle);
     }, 7800 / 60);
 
     IntervalHub.startInterval(() => {
-            if(this.world.keyboard.RIGHT){
-                this.x += this.speed;
-this.otherDirection = false;
+      if (!this.isDead()) {
+        if (
+          this.world.keyboard.RIGHT &&
+          this.x < this.world.level.level_end_x
+        ) {
+          this.moveRight();
+        }
+        if (this.world.keyboard.LEFT && this.x > 100) {
+          this.moveLeft();
+        }
+        if (this.world.keyboard.UP && !this.isAboveGround()) {
+          this.jump();
+        }
+      }
+      if (this.isDead()) {
+        this.checkDeath();
+      } else if (this.isHurt()) {
+        this.characterAnimation(ImageHub.CHARACTER.hurt);
+      } else if (this.isAboveGround()) {
+        this.characterAnimation(ImageHub.CHARACTER.jump);
+      } else if (this.world.keyboard.RIGHT || this.world.keyboard.LEFT) {
+        this.characterAnimation(ImageHub.CHARACTER.walk);
+      }
 
-                this.characterAnimation(ImageHub.CHARACTER.walk);
-            }
-            else if(this.world.keyboard.LEFT){
-                this.x -= this.speed;
-                this.otherDirection = true;
-                this.characterAnimation(ImageHub.CHARACTER.walk);
-            }
-            else if(this.world.keyboard.UP){
-                this.characterAnimation(ImageHub.CHARACTER.jump);
-            }
-
-            this.world.camera_x = -this.x;
-        }, 2000 / 60);
-    }
-
-    characterAnimation(images){
-        let i = this.currentImage % images.length;
-            this.img = this.imageCache[images[i]];
-            this.currentImage++;
+      this.world.camera_x = -this.x + 100;
+    }, 2000 / 60);
   }
 
-  jump() {}
+  isInIdleAnimation() {
+    return (
+      !this.isDead() &&
+      !this.world.keyboard.RIGHT &&
+      !this.world.keyboard.LEFT &&
+      !this.world.keyboard.UP
+    );
+  }
+
+  characterAnimation(images) {
+    let i = this.currentImage % images.length;
+    this.img = this.imageCache[images[i]];
+    this.currentImage++;
+  }
+  checkDeath() {
+    if (this.deathAnimationStarted) return;
+    this.deathAnimationStarted = true;
+    IntervalHub.stopAllIntervals();
+
+    ImageHub.CHARACTER.dead.forEach((images, i) => {
+      setTimeout(() => {
+        this.img = this.imageCache[images];
+      }, i * 150);
+    });
+  }
 }
+
+//#endregion character animation

@@ -60,6 +60,33 @@ export class ImageHub {
       "img/2_character_pepe/5_dead/D-54.png",
       "img/2_character_pepe/5_dead/D-55.png",
       "img/2_character_pepe/5_dead/D-56.png",
+      "img/2_character_pepe/5_dead/light2.png",
+      "img/2_character_pepe/5_dead/Sek_00001.png",
+      "img/2_character_pepe/5_dead/Sek_00002.png",
+      "img/2_character_pepe/5_dead/Sek_00003.png",
+      "img/2_character_pepe/5_dead/Sek_00004.png",
+      "img/2_character_pepe/5_dead/Sek_00005.png",
+      "img/2_character_pepe/5_dead/Sek_00006.png",
+      "img/2_character_pepe/5_dead/Sek_00007.png",
+      "img/2_character_pepe/5_dead/Sek_00008.png",
+      "img/2_character_pepe/5_dead/Sek_00009.png",
+      "img/2_character_pepe/5_dead/Sek_00010.png",
+      "img/2_character_pepe/5_dead/Sek_00011.png",
+      "img/2_character_pepe/5_dead/Sek_00012.png",
+      "img/2_character_pepe/5_dead/Sek_00013.png",
+      "img/2_character_pepe/5_dead/Sek_00014.png",
+      "img/2_character_pepe/5_dead/Sek_00015.png",
+      "img/2_character_pepe/5_dead/Sek_00016.png",
+      "img/2_character_pepe/5_dead/Sek_00017.png",
+      "img/2_character_pepe/5_dead/Sek_00018.png",
+      "img/2_character_pepe/5_dead/Sek_00019.png",
+      "img/2_character_pepe/5_dead/Sek_00020.png",
+      "img/2_character_pepe/5_dead/Sek_00021.png",
+      "img/2_character_pepe/5_dead/Sek_00022.png",
+      "img/2_character_pepe/5_dead/Sek_00023.png",
+      "img/2_character_pepe/5_dead/Sek_00024.png",
+      "img/2_character_pepe/5_dead/Sek_00025.png",
+      "img/2_character_pepe/5_dead/Sek_00026.png",
       "img/2_character_pepe/5_dead/D-57.png",
     ],
 
@@ -91,7 +118,6 @@ export class ImageHub {
       "img/4_enemie_boss_chicken/1_walk/G2.png",
       "img/4_enemie_boss_chicken/1_walk/G3.png",
       "img/4_enemie_boss_chicken/1_walk/G4.png",
-      "img/4_enemie_boss_chicken/1_walk/Muestra.gif",
     ],
 
     alert: [
@@ -103,8 +129,6 @@ export class ImageHub {
       "img/4_enemie_boss_chicken/2_alert/G10.png",
       "img/4_enemie_boss_chicken/2_alert/G11.png",
       "img/4_enemie_boss_chicken/2_alert/G12.png",
-      "img/4_enemie_boss_chicken/2_alert/Muestra_alerta.gif",
-      "img/4_enemie_boss_chicken/2_alert/Muestra_caminata_alerta.gif",
     ],
 
     attack: [
@@ -116,14 +140,12 @@ export class ImageHub {
       "img/4_enemie_boss_chicken/3_attack/G18.png",
       "img/4_enemie_boss_chicken/3_attack/G19.png",
       "img/4_enemie_boss_chicken/3_attack/G20.png",
-      "img/4_enemie_boss_chicken/3_attack/Muestra_ataque.gif",
     ],
 
     hurt: [
       "img/4_enemie_boss_chicken/4_hurt/G21.png",
       "img/4_enemie_boss_chicken/4_hurt/G22.png",
       "img/4_enemie_boss_chicken/4_hurt/G23.png",
-      "img/4_enemie_boss_chicken/4_hurt/Muestra_herida.gif",
     ],
 
     dead: [
@@ -131,8 +153,6 @@ export class ImageHub {
       "img/4_enemie_boss_chicken/5_dead/G25.png",
       "img/4_enemie_boss_chicken/5_dead/G26.png",
       "img/4_enemie_boss_chicken/5_dead/G27.png",
-      "img/4_enemie_boss_chicken/5_dead/Muestra_herida_y_muerte.gif",
-      "img/4_enemie_boss_chicken/5_dead/Muestra_muerte.gif",
     ],
   };
 
