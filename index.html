@@ -5,25 +5,85 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>El Pollo Loco</title>
     <link rel="stylesheet" href="style.css" />
-    <script src="./manager_classes/imageHub.js" defer></script>
-    <script src="./manager_classes/intervalHub.js" defer></script>
-    <script src="./models/movable-object.class.js" defer></script>
-    <script src="./models/character.class.js" defer></script>
-    <script src="./models/chicken.class.js" defer></script>
-    <script src="./models/world.class.js" defer></script>
-    <script type="module" src="./js/game.js" defer></script>
+    <link rel="stylesheet" href="standard.css" />
+    <link
+      rel="shortcut icon"
+      href="img/3_enemies_chicken/chicken_small/1_walk/1_w.png"
+      type="image/x-icon"
+    />
+
+    <script type="module" src="./js/game.js"></script>
   </head>
-  <body onload="init()">
-    <h1>El pollo loco</h1>
-    <section id="game">
-      <canvas id="canvas" width="720" height="480"></canvas>
-      <div id="startScreen">
-        <img
-          src="img/9_intro_outro_screens/start/startscreen_2.png"
-          alt="Picture of the start screen"
-        />
-        <button id="startButton">Start</button>
-      </div>
-    </section>
+  <body class="content">
+    <div id="rotateOverlay">
+      <span id="rotateIcon">📱</span>
+      <p>Bitte drehe dein Gerät ins Querformat, um zu spielen.</p>
+    </div>
+    <header>
+      <h1>El pollo loco</h1>
+    </header>
+    <main>
+      <section id="game">
+        <canvas id="canvas" width="720" height="480"></canvas>
+        <div id="startScreen">
+          <img
+            src="img/9_intro_outro_screens/start/startscreen_2.png"
+            alt="Picture of the start screen"
+          />
+          <button id="startButton">Start</button>
+        </div>
+
+        <div id="gameOverScreen" class="displayNone">
+          <img
+            src="./img/You_won,_you_lost/you_lost_b.png"
+            alt="Picture of the game over screen"
+          />
+          <button id="restartButton">Restart</button>
+          <button id="quitButton">Quit</button>
+        </div>
+        <div id="gameWonScreen" class="displayNone">
+          <img
+            src="./img/You_won,_you_lost/you_won_a.png"
+            alt="Picture of the game won screen"
+          />
+          <button id="restartButtonWon">Restart</button>
+          <button id="quitButtonWon">Quit</button>
+        </div>
+        <button id="muteButton">🔈</button>
+        <div id="mobileControls">
+          <div id="mobileControlsLeft">
+            <button id="btnLeft">←</button>
+            <button id="btnRight">→</button>
+          </div>
+          <div id="mobileControlsRight">
+            <button id="btnJump">↑</button>
+            <button id="btnThrow">D</button>
+          </div>
+        </div>
+      </section>
+      <section id="controls">
+        <div class="control-item">
+          <kbd>←</kbd>
+          <span>Links laufen</span>
+        </div>
+        <div class="control-item">
+          <kbd>→</kbd>
+          <span>Rechts laufen</span>
+        </div>
+        <div class="control-item">
+          <kbd>↑</kbd>
+          <span>Springen</span>
+        </div>
+        <div class="control-item">
+          <kbd>D</kbd>
+          <span>Flasche werfen</span>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>El pollo loco</p>
+      <p>2026</p>
+      <a href="./impressum.html">Impressum</a>
+    </footer>
   </body>
 </html>

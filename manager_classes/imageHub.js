@@ -190,7 +190,6 @@ export class ImageHub {
       "img/6_salsa_bottle/bottle_rotation/2_bottle_rotation.png",
       "img/6_salsa_bottle/bottle_rotation/3_bottle_rotation.png",
       "img/6_salsa_bottle/bottle_rotation/4_bottle_rotation.png",
-      "img/6_salsa_bottle/bottle_rotation/rotation_sequences.gif",
     ],
 
     splash: [
@@ -257,7 +256,7 @@ export class ImageHub {
   };
 
   static INTRO_OUTRO_SCREENS = {
-    game_over: ["img/9_intro_outro_screens/game_over/game over.png"],
+    game_over: ["img/You_won,_you_lost/you_lost_b.png"],
 
     start: ["img/9_intro_outro_screens/start/startscreen_2.png"],
   };
