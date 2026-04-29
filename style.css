@@ -265,6 +265,11 @@ footer a:active {
 }
 /* #endregion controls */
 
+/* #region mobile controls */
+#mobileControls {
+    display: none;
+}
+
 @media (pointer: coarse) {
     #game.fullscreen #mobileControls {
         position: absolute;
