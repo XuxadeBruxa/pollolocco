@@ -13,7 +13,7 @@ export class Chicken extends MovableObject {
     super();
     this.loadImage(ImageHub.ENEMIES_CHICKEN_NORMAL.walk[0]);
     this.loadImages(ImageHub.ENEMIES_CHICKEN_NORMAL.walk);
-
+    this.loadImages(ImageHub.ENEMIES_CHICKEN_NORMAL.dead);
     this.x = 450 + Math.random() * 2000;
     this.speed = 0.15 + Math.random() * 0.5;
     this.animate();
@@ -22,13 +22,19 @@ export class Chicken extends MovableObject {
   //#region chicken animation
   animate() {
     IntervalHub.startInterval(() => {
-      this.moveLeft();
+      if (!this.isDead()) {
+        this.moveLeft();
+      }
     }, 1000 / 60);
 
     IntervalHub.startInterval(() => {
-      let i = this.currentImage % ImageHub.ENEMIES_CHICKEN_NORMAL.walk.length;
-      this.img = this.imageCache[ImageHub.ENEMIES_CHICKEN_NORMAL.walk[i]];
-      this.currentImage++;
+      if (this.isDead()) {
+        this.img = this.imageCache[ImageHub.ENEMIES_CHICKEN_NORMAL.dead];
+      } else {
+        let i = this.currentImage % ImageHub.ENEMIES_CHICKEN_NORMAL.walk.length;
+        this.img = this.imageCache[ImageHub.ENEMIES_CHICKEN_NORMAL.walk[i]];
+        this.currentImage++;
+      }
     }, 7800 / 60);
   }
 

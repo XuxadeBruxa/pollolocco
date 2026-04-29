@@ -1,14 +1,16 @@
 export class Level {
-    enemies;
-    clouds;
-    backgroundObjects;
-    endboss;
-    level_end_x = 3000;
+  enemies;
+  clouds;
+  backgroundObjects;
+  coins;
+  bottles;
+  level_end_x = 3000;
 
-    constructor(enemies, clouds, backgroundObjects, endboss) {
-        this.enemies = enemies;
-        this.clouds = clouds;
-        this.backgroundObjects = backgroundObjects;
-        this.endboss = endboss;
-    }
+  constructor(enemies, clouds, backgroundObjects, coins, bottles) {
+    this.enemies = enemies;
+    this.clouds = clouds;
+    this.backgroundObjects = backgroundObjects;
+    this.coins = coins;
+    this.bottles = bottles;
+  }
 }
