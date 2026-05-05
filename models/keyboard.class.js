@@ -1,58 +1,96 @@
-import { SoundHub } from "../manager_classes/soundHub.js";
-
+/**
+ * Manages keyboard and touch inputs for game controls.
+ */
 export class Keyboard {
-  LEFT = false;
-  RIGHT = false;
-  UP = false;
-  DOWN = false;
-  SPACE = false;
-  D = false;
+    LEFT = false;
+    RIGHT = false;
+    UP = false;
+    DOWN = false;
+    SPACE = false;
+    D = false;
 
-  constructor() {
-    this.addEvents();
-  }
+    /**
+     * Creates the keyboard instance and registers all event listeners.
+     */
+    constructor() {
+        this.addEvents();
+    }
 
-  addEvents() {
-    window.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowRight") {
-        this.RIGHT = true;
-      }
-      if (event.key === "ArrowLeft") {
-        this.LEFT = true;
-      }
-      if (event.key === "ArrowUp") {
-        this.UP = true;
-      }
-      if (event.key === "ArrowDown") {
-        this.DOWN = true;
-      }
-      if (event.key === " ") {
-        this.SPACE = true;
-      }
-      if (event.key === "d") {
-        this.D = true;
-      }
-      console.log(event.key);
-    });
+    /**
+     * Registers all keyboard and touch event listeners.
+     */
+    addEvents() {
+        this.addKeydownListener();
+        this.addKeyupListener();
+        this.addTouchEvents();
+    }
 
-    window.addEventListener("keyup", (event) => {
-      if (event.key === "ArrowRight") {
-        this.RIGHT = false;
-        SoundHub.CHARACTER.walk.pause();
-      }
-      if (event.key === "ArrowLeft") {
-        this.LEFT = false;
-        SoundHub.CHARACTER.walk.pause();
-      }
-      if (event.key === "ArrowUp") {
-        this.UP = false;
-      }
-      if (event.key === "ArrowDown") {
-        this.DOWN = false;
-      }
-      if (event.key === " ") {
-        this.SPACE = false;
-      }
-    });
-  }
+    /**
+     * Registers the keydown listener for keyboard controls.
+     */
+    addKeydownListener() {
+        let keyMap = {
+            ArrowRight: "RIGHT",
+            ArrowLeft: "LEFT",
+            ArrowUp: "UP",
+            ArrowDown: "DOWN",
+            " ": "SPACE",
+            d: "D",
+        };
+        window.addEventListener("keydown", (e) => {
+            if (keyMap[e.key]) this[keyMap[e.key]] = true;
+        });
+    }
+
+    /**
+     * Registers the keyup listener to reset key states.
+     */
+    addKeyupListener() {
+        let keyMap = {
+            ArrowRight: "RIGHT",
+            ArrowLeft: "LEFT",
+            ArrowUp: "UP",
+            ArrowDown: "DOWN",
+            " ": "SPACE",
+        };
+        window.addEventListener("keyup", (e) => {
+            if (keyMap[e.key]) this[keyMap[e.key]] = false;
+        });
+    }
+
+    /**
+     * Binds touch events to the mobile control elements.
+     */
+    addTouchEvents() {
+        this.bindTouch("btnLeft", "LEFT");
+        this.bindTouch("btnRight", "RIGHT");
+        this.bindTouch("btnJump", "UP");
+        this.bindTouch("btnThrow", "D");
+    }
+
+    /**
+     * Binds touchstart and touchend events to a button.
+     * @param {string} id - The DOM ID of the touch button.
+     * @param {string} key - The key state to set.
+     */
+    bindTouch(id, key) {
+        let btn = document.getElementById(id);
+        if (!btn) return;
+        btn.addEventListener(
+            "touchstart",
+            (e) => {
+                e.preventDefault();
+                this[key] = true;
+            },
+            { passive: false },
+        );
+        btn.addEventListener(
+            "touchend",
+            (e) => {
+                e.preventDefault();
+                this[key] = false;
+            },
+            { passive: false },
+        );
+    }
 }

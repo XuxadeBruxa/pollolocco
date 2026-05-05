@@ -1,16 +1,19 @@
 import { ImageHub } from "../manager_classes/imageHub.js";
 import { DrawableObject } from "./drawable-object.class.js";
 
-
-
-export class StatusBar extends DrawableObject{
-
+/**
+ * Status bar for the player's health.
+ * @extends DrawableObject
+ */
+export class StatusBar extends DrawableObject {
     percentage = 100;
 
-
+    /**
+     * Creates the health status bar with an initial value of 100%.
+     */
     constructor() {
         super();
-        this.loadImages(ImageHub.STATUSBARS.statusbar_player_health_orange)
+        this.loadImages(ImageHub.STATUSBARS.statusbar_player_health_orange);
         this.setPercentage(100);
         this.x = 60;
         this.y = 0;
@@ -18,28 +21,22 @@ export class StatusBar extends DrawableObject{
         this.height = 60;
     }
 
-
+    /**
+     * Updates the percentage value and the displayed image of the status bar.
+     * @param {number} percentage - The new percentage value (0-100).
+     */
     setPercentage(percentage) {
         this.percentage = percentage;
         let path = ImageHub.STATUSBARS.statusbar_player_health_orange[this.resolveImageIndex()];
         this.img = this.imageCache[path];
     }
-        resolveImageIndex(){
-            if(this.percentage >= 100) {
-                return 5;
-            } else if (this.percentage >= 80) {
-                return 4;
-            } else if (this.percentage >= 60) {
-                return 3;
-            } else if (this.percentage >= 40) {
-                return 2;
-            }
-            else if (this.percentage >= 20) {
-                return 1;
-            }
-            else {
-                return 0;
-            }
-        }
-    
+
+    /**
+     * Determines the image index based on the current percentage value.
+     * @returns {number} Index of the matching status bar image (0-5).
+     */
+    resolveImageIndex() {
+        let thresholds = [0, 20, 40, 60, 80, 100];
+        return thresholds.filter((t) => this.percentage >= t).length - 1;
+    }
 }
